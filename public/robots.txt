@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://fitscore-g6ax.onrender.com/sitemap.xml
