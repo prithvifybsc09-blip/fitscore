@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitscore — Resume analysis, plainly stated</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark">Fit<span>score</span></a>
+    <nav class="nav-user">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <span id="navUserName"></span>
+      <button id="navLogout" type="button" class="nav-link-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intake-header">
+      <div class="rule"></div>
+      <div>
+        <h1>See your resume the way a recruiter does.</h1>
+        <p>Upload a resume and a job description. Fitscore reads both and reports back a match score, what's working, what's missing, and exactly what to fix.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step step-upload">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p class="step-title">1. Upload</p>
+        <p class="step-desc">Add your resume (PDF, DOCX or TXT) and paste the job you're targeting.</p>
+      </div>
+      <div class="step step-analyze">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <p class="step-title">2. Analyze</p>
+        <p class="step-desc">Fitscore compares both, line by line, against what the role needs.</p>
+      </div>
+      <div class="step step-improve">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <p class="step-title">3. Improve</p>
+        <p class="step-desc">Get a score plus specific fixes you can act on right away.</p>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="error-banner hidden"></div>
+
+    <form id="uploadForm">
+      <div class="field">
+        <label class="field-label" for="resume">Resume</label>
+        <span class="field-hint">PDF, DOCX or TXT, one file.</span>
+        <label class="dropzone" id="dropzone">
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="filename placeholder" id="filename">Choose a file, or drag one here</span>
+          <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required>
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="jobDescription">Job description</label>
+        <span class="field-hint">Paste the listing you're applying to. Leave blank for a general resume review.</span>
+        <textarea id="jobDescription" name="jobDescription" placeholder="e.g. We're looking for a Software Engineer with experience in..."></textarea>
+      </div>
+
+      <button type="submit" class="primary" id="submitBtn">Analyze resume</button>
+    </form>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    requireLogin().then((me) => {
+      if (me) wireNav(me);
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Fitscore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark">Fit<span>score</span></a>
+    <nav class="nav-user">
+      <span id="navUserName"></span>
+      <button id="navLogout" type="button" class="nav-link-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="intake-header">
+      <div class="rule"></div>
+      <div>
+        <h1>Your reports</h1>
+        <p>Every resume you've analyzed, with its score and verdict. Click one to open it again.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-actions">
+      <a href="index.html" class="primary-link">Analyze a resume</a>
+    </div>
+
+    <div id="reportsList"></div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (async () => {
+      const me = await requireLogin();
+      if (!me) return;
+      wireNav(me);
+
+      const listEl = document.getElementById('reportsList');
+      const res = await fetch('/api/reports');
+      const reports = await res.json();
+
+      if (!res.ok || reports.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">
+          <p>No reports yet.</p>
+          <a href="index.html" class="primary-link">Analyze your first resume</a>
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = `<ul class="dash-list">` + reports.map((r) => {
+        const tier = r.score >= 75 ? 'strong' : r.score >= 50 ? 'moderate' : 'weak';
+        const date = new Date(r.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        return `
+          <li>
+            <a href="results.html?report=${r.id}">
+              <span class="dash-score ${tier}">${r.score ?? '—'}</span>
+              <span class="dash-meta">
+                <span class="dash-filename">${escapeHtml(r.filename)}</span>
+                <span class="dash-date">${date} · ${escapeHtml(r.verdict || '')}</span>
+              </span>
+            </a>
+          </li>`;
+      }).join('') + `</ul>`;
+    })();
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

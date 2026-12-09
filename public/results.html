@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your report — Fitscore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark">Fit<span>score</span></a>
+    <nav class="nav-user">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <span id="navUserName"></span>
+      <button id="navLogout" type="button" class="nav-link-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page" id="reportRoot">
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <p>Loading your report…</p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    requireLogin().then((me) => {
+      if (me) wireNav(me);
+    });
+  </script>
+  <script src="results.js"></script>
+</body>
+</html>

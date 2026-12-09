@@ -1,0 +1,22 @@
+{
+  "name": "ai-resume-analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered resume analyzer that matches resumes against job descriptions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
+    "mammoth": "^1.8.0",
+    "mongodb": "^6.10.0",
+    "multer": "^1.4.5-lts.1",
+    "pdfjs-dist": "^4.0.379"
+  }
+}

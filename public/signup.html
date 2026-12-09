@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — Fitscore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark">Fit<span>score</span></a>
+    <span class="tagline">Resume analysis, plainly stated</span>
+  </header>
+
+  <main class="page auth-page">
+    <div class="auth-card">
+      <div class="rule"></div>
+      <div class="auth-card-body">
+        <h1>Create your account</h1>
+        <p class="auth-sub">Track every resume you analyze in one place.</p>
+
+        <div id="errorBanner" class="error-banner hidden"></div>
+
+        <form id="signupForm">
+          <div class="field">
+            <label class="field-label" for="name">Name</label>
+            <input class="text-input" type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="email">Email</label>
+            <input class="text-input" type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label class="field-label" for="password">Password</label>
+            <input class="text-input" type="password" id="password" name="password" required autocomplete="new-password" minlength="6">
+            <span class="field-hint">At least 6 characters.</span>
+          </div>
+          <button type="submit" class="primary" id="submitBtn">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const errorBanner = document.getElementById('errorBanner');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Creating account…';
+
+      try {
+        const res = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorBanner.textContent = err.message;
+        errorBanner.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create account';
+      }
+    });
+  </script>
+</body>
+</html>

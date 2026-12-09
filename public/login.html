@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Fitscore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark">Fit<span>score</span></a>
+    <span class="tagline">Resume analysis, plainly stated</span>
+  </header>
+
+  <main class="page auth-page">
+    <div class="auth-card">
+      <div class="rule"></div>
+      <div class="auth-card-body">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Log in to see your reports and analyze another resume.</p>
+
+        <div id="errorBanner" class="error-banner hidden"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label class="field-label" for="email">Email</label>
+            <input class="text-input" type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label class="field-label" for="password">Password</label>
+            <input class="text-input" type="password" id="password" name="password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="primary" id="submitBtn">Log in</button>
+        </form>
+
+        <p class="auth-switch">New here? <a href="signup.html">Create an account</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorBanner = document.getElementById('errorBanner');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging in…';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorBanner.textContent = err.message;
+        errorBanner.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Log in';
+      }
+    });
+  </script>
+</body>
+</html>
